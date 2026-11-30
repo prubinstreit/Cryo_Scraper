@@ -16,26 +16,33 @@ turns them into transaction deltas.
 1. **Scrape** the public [Fairfax Cryobank](https://fairfaxcryobank.com) search
    results and each donor's profile page — Selenium, Helium and BeautifulSoup
    driving headless Chrome, built to run on Google Colab.
-2. **Snapshot** on a schedule. Runs here span 28 April to 13 June 2022.
-3. **Difference** consecutive snapshots per donor and product type. A drop in
+2. **Accumulate** daily observations into a donor-by-day panel. The data here
+   covers 28 February to 13 June 2022, across 407 donors.
+3. **Difference** consecutive days per donor and product type. A drop in
    available vials is an inferred purchase.
 4. **Aggregate** by donor attribute (ancestry, and the other catalog traits) and
    plot the trend with Plotly/Dash.
 
 ## Data
 
-Each `Aggregaged_Numbers_bydate*.csv` is one dated snapshot:
+Each `Aggregaged_Numbers_bydate*.csv` is the **cumulative donor-by-day panel as
+it stood on the date in its filename** — not a single snapshot. The April 28 file
+already holds 20,260 rows covering 28 February to 28 April; each later file
+extends the same panel.
 
 | Column | Meaning |
 |---|---|
 | `ID` | The bank's public catalog number for the donor |
-| `Date` | Snapshot date |
+| `Date` | The day the row describes |
 | `IUI Number` | Vials available, intrauterine insemination |
-| `IUI ART Number` | Vials available, IUI prepared for assisted reproductive technology |
+| `IUI ART Number` | Vials available, IUI, ART-prepared per the catalog's own labels |
 | `ICI Number` | Vials available, intracervical insemination |
-| `ICI ART Number` | Vials available, ICI prepared for ART |
+| `ICI ART Number` | Vials available, ICI, ART-prepared |
 
-`times.csv` and `df_final_cross.csv` are the stacked panel and the cross-section
+Column meanings follow the bank's catalog labels; the repository has no data
+dictionary of its own, so read them as the scraper's best reading of the site.
+
+`times.csv` is the same panel schema; `df_final_cross.csv` is the cross-section
 joined to donor attributes.
 
 ## Notebooks
@@ -50,10 +57,10 @@ joined to donor attributes.
 
 ## Scope and ethics
 
-This uses only the catalog information the bank publishes openly: anonymous
-donor numbers and the attributes and stock levels shown to any visitor. It
-contains no identifying information about donors, recipients or families, and it
-is not connected to the bank. Research use; the site's terms govern any reuse,
+This uses only publicly displayed catalog fields: anonymous donor numbers and
+the attributes and stock levels the bank shows any visitor. It holds nothing
+about recipients or families, and it is not connected to or endorsed by the
+bank. Research use; the site's terms govern any reuse,
 and anyone re-running the scrapers should pace requests considerately.
 
 ## Author
