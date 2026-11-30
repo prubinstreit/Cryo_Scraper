@@ -4,12 +4,12 @@ Tracking donor-vial inventory over time to infer demand.
 
 A sperm bank publishes a searchable catalog: each donor has a set of attributes
 and a live count of vials available in each product type. Those counts move only
-when someone buys. Snapshot the catalog repeatedly and the **differences between
-snapshots recover the transactions** — a demand panel for a market that does not
+when someone buys. Observe the catalog repeatedly and the **day-over-day differences
+recover the transactions** — a demand panel for a market that does not
 publish one.
 
-This repository holds the scraper, the dated snapshots, and the notebook that
-turns them into transaction deltas.
+This repository holds the scraper, the dated panel exports, and the notebook
+that turns them into transaction deltas.
 
 ## Method
 
@@ -17,7 +17,8 @@ turns them into transaction deltas.
    results and each donor's profile page — Selenium, Helium and BeautifulSoup
    driving headless Chrome, built to run on Google Colab.
 2. **Accumulate** daily observations into a donor-by-day panel. The data here
-   covers 28 February to 13 June 2022, across 407 donors.
+   covers 28 February to 13 June 2022, growing from 407 donors in the April 28
+   file to 441 by June 13.
 3. **Difference** consecutive days per donor and product type. A drop in
    available vials is an inferred purchase.
 4. **Aggregate** by donor attribute (ancestry, and the other catalog traits) and
@@ -53,15 +54,15 @@ joined to donor attributes.
 | `Fairfax_Cryo_Bank_Scraper_Each_Profile.ipynb` | Walks each donor profile for attributes and inventory |
 | `Working_*` | Working copies of the two scrapers |
 | `ScraperDatatoCSV.ipynb` | Normalizes scraped output into the dated CSVs |
-| `TransactionsDelta.ipynb` | Computes inter-snapshot deltas and builds the Dash trend app |
+| `TransactionsDelta.ipynb` | Computes day-over-day deltas and builds the Dash trend app |
 
 ## Scope and ethics
 
 This uses only publicly displayed catalog fields: anonymous donor numbers and
 the attributes and stock levels the bank shows any visitor. It holds nothing
 about recipients or families, and it is not connected to or endorsed by the
-bank. Research use; the site's terms govern any reuse,
-and anyone re-running the scrapers should pace requests considerately.
+bank. Research use. The site's terms govern any reuse, and anyone re-running the
+scrapers should pace requests considerately.
 
 ## Author
 
